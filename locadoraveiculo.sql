@@ -30,7 +30,7 @@ numero_tel varchar(50),
 primary key(id_tel)
 );
 
-drop table telefone;
+
 
 create table veiculo(
 id_veiculo int not null auto_increment,
@@ -76,16 +76,28 @@ desc veiculo;
 desc contrato; 
 desc atendente;
 
+ALTER TABLE endereco
+ADD FOREIGN KEY (cod_cliente) REFERENCES cliente(id_cliente); 
+
+ALTER TABLE telefone
+ADD FOREIGN KEY (cod_cliente) REFERENCES cliente(id_cliente); 
+
+ALTER TABLE contrato
+ADD FOREIGN KEY (cod_cliente) REFERENCES cliente(id_cliente); 
+
+ALTER TABLE contrato
+ADD FOREIGN KEY (cod_aten) REFERENCES atendente(id_atend); 
+
+ALTER TABLE contrato
+ADD FOREIGN KEY (cod_carro) REFERENCES veiculo(id_veiculo); 
+
 insert into cliente (nome_cli, sexo, data_nasc, rg, cpf) values
 ("Macário josé","M", "2000/12/30", "12345678-9", "123.456.789-89");
 
 insert into cliente(nome_cli, sexo, data_nasc, rg, cpf) values
-("Angelina Fernades","F","2005/06/10","98765432-1","456789123-12");
+("Angelina Fernades","F","2005/06/10","98765432-1","456.789.123-12");
 
 select * from cliente;
-
-ALTER TABLE endereco
-ADD FOREIGN KEY (cod_cliente) REFERENCES cliente(id_cliente); 
 
 insert into endereco(cod_cliente, rua, num_casa, bairro, cidade, estado, cep)values
 ("1", "Rua das Rosas","50","Jardim América","Paranaguá","Paraná","83209-210");
@@ -95,16 +107,13 @@ insert into endereco(cod_cliente, rua, num_casa, bairro, cidade, estado, cep)val
 
 select * from endereco;
 
-ALTER TABLE telefone
-ADD FOREIGN KEY (cod_cliente) REFERENCES cliente(id_cliente); 
-
 insert into telefone (cod_cliente, numero_tel) values ("1","41-98431-5520");
 insert into telefone (cod_cliente, numero_tel) values ("1","41-98431-2221");
 insert into telefone (cod_cliente, numero_tel) values ("2","41-98851-1011");
 
 select * from telefone;
-select * from cliente;
 
-insert into veiculo (nome_car, modelo, fabricante, data_fab, cor, placa) values ("Jetta","2.0 TSI","VW","2014/12/30","reto","PGUA1234");
+insert into veiculo (nome_car, modelo, fabricante, data_fab, cor, placa) values
+ ("Jetta","2.0 TSI","VW","2014/12/30","reto","PGUA1234");
 
 select * from veiculo;
